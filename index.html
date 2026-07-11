@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>មគ្គុទ្ទេសក៍វិនិយោគ Altcoin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #ca8a04;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kantumruy Pro', sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--dark);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 16px 0 8px 0;
+            color: var(--primary);
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Simulator Styles */
+        .simulator {
+            background: linear-gradient(to right bottom, #f8fafc, #e2e8f0);
+            border: 1px solid #cbd5e1;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: var(--gray);
+            transition: background-color 0.3s;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background-color: #ecfdf5;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e2e8f0;
+            margin-right: 5px;
+        }
+
+        .tag.red { background: #fee2e2; color: var(--danger); }
+        .tag.green { background: #dcfce7; color: var(--success); }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>📊 មគ្គុទ្ទេសក៍អ្នកវិនិយោគ Altcoin</h1>
+            <p class="subtitle">ស្វែងយល់ពីតម្លៃ រដូវកាល ការវិភាគ និងឧបករណ៍ការពារសុវត្ថិភាព</p>
+        </header>
+
+        <!-- Price Simulator Section -->
+        <div class="card simulator">
+            <h2>🎛️ កម្មវិធីក្លែងធ្វើ៖ ការវិវត្តនៃតម្លៃ Altcoin</h2>
+            <p style="font-size: 14px; margin-bottom: 15px; color: var(--gray);">
+                សាកល្បងអូសប៊ូតុងខាងក្រោម ដើម្បីមើលថាតើកត្តាទីផ្សារជះឥទ្ធិពលដល់តម្លៃ Altcoin យ៉ាងដូចម្តេច។
+            </p>
+
+            <div class="control-group">
+                <label>តម្រូវការទិញ (Demand) <span id="demand-val">មធ្យម</span></label>
+                <input type="range" id="demand" min="0" max="100" value="50">
+            </div>
+
+            <div class="control-group">
+                <label>បរិមាណផ្គត់ផ្គង់ / កាក់លក់ (Supply) <span id="supply-val">មធ្យម</span></label>
+                <input type="range" id="supply" min="0" max="100" value="50">
+            </div>
+
+            <div class="control-group">
+                <label>ស្ថានភាព Bitcoin (BTC Trend) <span id="btc-val">នៅទ្រឹង (Sideways)</span></label>
+                <input type="range" id="btc" min="0" max="100" value="50">
+            </div>
+
+            <div class="result-box" id="price-result">
+                តម្លៃ Altcoin៖ កំពុងនៅទ្រឹង (Sideways)
+            </div>
+        </div>
+
+        <!-- Section 1: Basic Rules -->
+        <div class="card">
+            <h2>១. កត្តាអ្វីខ្លះដែលធ្វើឲ្យតម្លៃឡើងចុះ?</h2>
+            <ul>
+                <li><strong>ផ្គត់ផ្គង់ & តម្រូវការ៖</strong> អ្នកទិញច្រើនជាងអ្នកលក់ នោះតម្លៃឡើង។ កាក់មានកំណត់ធ្វើឲ្យតម្លៃកើន។</li>
+                <li><strong>ឥទ្ធិពល BTC៖</strong> ទីផ្សារ Altcoin ដើរតាមគន្លង Bitcoin។ ពេល BTC រក្សាតម្លៃថេរ គឺជាពេល Altcoin ឡើងថ្លៃ។</li>
+                <li><strong>អារម្មណ៍ទីផ្សារ៖</strong> ព័ត៌មានល្អបង្កើត FOMO (ឡើងថ្លៃ), ព័ត៌មានអាក្រក់បង្កើត FUD (ធ្លាក់ថ្លៃ)។</li>
+                <li><strong>Market Cap ទាប៖</strong> កាក់តូចៗងាយស្រួលនឹងត្រូវ "ត្រីបាឡែន" បញ្ជាតម្លៃ (Pump & Dump)។</li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Altcoin Season -->
+        <div class="card">
+            <h2>២. អ្វីទៅជា Altcoin Season?</h2>
+            <p>គឺជាពេលវេលាដែលលុយហូរចេញពី Bitcoin ទៅកាន់កាក់ Altcoin ធ្វើឱ្យពួកវាឡើងថ្លៃយ៉ាងគំហុក។ វដ្តនៃលំហូរសាច់ប្រាក់មាន ៤ ដំណាក់កាល៖</p>
+            <ol style="margin-left: 20px; margin-bottom: 15px;">
+                <li>Bitcoin Phase (លុយចូល BTC)</li>
+                <li>Large Cap Phase (លុយចូលកាក់ធំៗ ពិសេស Ethereum)</li>
+                <li>Mid Cap Phase (លុយចូលកាក់មធ្យម)</li>
+                <li>Low Cap & Meme Phase (ទីផ្សារលោភលន់ លុយចូលកាក់តូចៗ)</li>
+            </ol>
+            <p><span class="tag green">គន្លឹះសំខាន់៖</span> សង្កេតមើលតារាង <strong>BTC.D</strong> ពេលវាដាំក្បាលចុះខ្លាំង មានន័យថា Altseason កំពុងមកដល់។</p>
+        </div>
+
+        <!-- Section 3: TradingView Analysis -->
+        <div class="card">
+            <h2>៣. រូបមន្តវិភាគទិញលើ TradingView (BTC.D)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>សន្ទស្សន៍ BTC.D</th>
+                        <th>តម្លៃ Bitcoin (BTC)</th>
+                        <th>សកម្មភាពគួរធ្វើ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>⬇️ ធ្លាក់ចុះ</td>
+                        <td>➡️ នៅថេរ / កើនតិចៗ</td>
+                        <td class="highlight">🟢 ឱកាសមាសទិញ Altcoin (Altseason)</td>
+                    </tr>
+                    <tr>
+                        <td>⬆️ កើនឡើង</td>
+                        <td>⬆️ កើនឡើងខ្លាំង</td>
+                        <td>🟡 កាន់ BTC សិន</td>
+                    </tr>
+                    <tr>
+                        <td>⬆️ កើនឡើង</td>
+                        <td>⬇️ ធ្លាក់ចុះខ្លាំង</td>
+                        <td>🔴 ទីផ្សារភ័យស្លន់ស្លោ (ជៀសវាង Altcoin)</td>
+                    </tr>
+                    <tr>
+                        <td>⬇️ ធ្លាក់ចុះ</td>
+                        <td>⬇️ ធ្លាក់ចុះ</td>
+                        <td>🔴 លុយហូរចេញពីទីផ្សារ (កាន់លុយសុទ្ធ)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 4: Security & Scams -->
+        <div class="card">
+            <h2>៤. វិធីឆែកកាក់ល្អ ឬបោកប្រាស់ និងឧបករណ៍ប្រើប្រាស់</h2>
+            
+            <h3>សញ្ញាព្រមានក្រហម (Red Flags) 🔴</h3>
+            <ul>
+                <li><strong>Rug Pull៖</strong> ម្ចាស់គម្រោងមិនបានចាក់សោរសាច់ប្រាក់ (Liquidity) ហើយដកលុយរត់។</li>
+                <li><strong>Honeypot៖</strong> កូដអនុញ្ញាតឲ្យអ្នកទិញបាន តែមិនឲ្យលក់ចេញវិញ។</li>
+                <li><strong>ពន្ធខ្ពស់ពេក៖</strong> ពន្ធទិញ/លក់ ឡើងដល់ 99% ឬ 100%។</li>
+            </ul>
+
+            <h3>ឧបករណ៍ស្កេនឥតគិតថ្លៃ (Tools) 🛠️</h3>
+            <ul>
+                <li><strong>TokenSniffer (tokensniffer.com):</strong> ដាក់អាសយដ្ឋាន Contract ចូលដើម្បីមើលពិន្ទុសុវត្ថិភាពពី ០ ដល់ ១០០។</li>
+                <li><strong>Honeypot.is:</strong> ក្លែងធ្វើការទិញលក់ ដើម្បីឆែកមើលថាមានជាប់ Honeypot ដែរឬទេ។</li>
+                <li><strong>DEX Screener / DEXTools:</strong> មើលតារាងតម្លៃកាក់តូចៗ និងឆែកមើលទិន្នន័យសុវត្ថិភាព Go+ (ដូចជាកម្រិតពន្ធ និងការបោះបង់សិទ្ធិម្ចាស់)។</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- JavaScript for the Price Simulator -->
+    <script>
+        const demandSlider = document.getElementById('demand');
+        const supplySlider = document.getElementById('supply');
+        const btcSlider = document.getElementById('btc');
+        const resultBox = document.getElementById('price-result');
+        
+        const demandText = document.getElementById('demand-val');
+        const supplyText = document.getElementById('supply-val');
+        const btcText = document.getElementById('btc-val');
+
+        function getLabel(value, labels) {
+            if (value < 33) return labels[0];
+            if (value < 66) return labels[1];
+            return labels[2];
+        }
+
+        function calculatePrice() {
+            const demand = parseInt(demandSlider.value);
+            const supply = parseInt(supplySlider.value);
+            const btc = parseInt(btcSlider.value);
+
+            // Update Labels
+            demandText.innerText = getLabel(demand, ["ទាប", "មធ្យម", "ខ្ពស់"]);
+            supplyText.innerText = getLabel(supply, ["ទាប", "មធ្យម", "ខ្ពស់"]);
+            btcText.innerText = getLabel(btc, ["ធ្លាក់ចុះ (Crash)", "នៅទ្រឹង (Sideways)", "កើនឡើង (Bullish)"]);
+
+            // Calculate simple logic for Altcoin Price
+            // Logic: Demand pushes UP, Supply pushes DOWN. 
+            // BTC middle (sideways) is BEST for altcoins. BTC crashing is BAD. BTC pumping is OK but limits altcoin growth.
+            
+            let score = demand - supply; 
+            
+            if (btc < 33) {
+                score -= 50; // BTC crashing pulls everything down
+            } else if (btc > 66) {
+                score -= 10; // BTC pumping takes money away from altcoins
+            } else {
+                score += 30; // BTC sideways is Altcoin season!
+            }
+
+            // Display Results
+            if (score > 40) {
+                resultBox.innerText = "📈 តម្លៃ Altcoin៖ កំពុងឡើងថ្លៃយ៉ាងខ្លាំង (Pump!)";
+                resultBox.style.backgroundColor = "var(--success)";
+            } else if (score > -10) {
+                resultBox.innerText = "➡️ តម្លៃ Altcoin៖ កំពុងនៅទ្រឹង (Consolidating)";
+                resultBox.style.backgroundColor = "var(--warning)";
+            } else {
+                resultBox.innerText = "📉 តម្លៃ Altcoin៖ កំពុងធ្លាក់ចុះ (Dump/Crash)";
+                resultBox.style.backgroundColor = "var(--danger)";
+            }
+        }
+
+        // Add event listeners
+        demandSlider.addEventListener('input', calculatePrice);
+        supplySlider.addEventListener('input', calculatePrice);
+        btcSlider.addEventListener('input', calculatePrice);
+
+        // Init
+        calculatePrice();
+    </script>
+</body>
+</html>
